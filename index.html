@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InmoPeru – Compara y encuentra tu propiedad ideal en Lima</title>
+  <meta name="description" content="InmoPeru es la plataforma líder de comparación y reseñas de casas y departamentos en Lima Metropolitana. Encuentra tu hogar ideal con más de 2,800 propiedades verificadas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================
+       CSS CUSTOM PROPERTIES & RESET
+    =================================================== */
+    :root {
+      --coral: #FF4D5A;
+      --coral-light: rgba(255, 77, 90, 0.12);
+      --coral-shadow: rgba(255, 77, 90, 0.38);
+      --teal: #00C9B1;
+      --teal-light: rgba(0, 201, 177, 0.12);
+      --navy: #0F1F3D;
+      --navy-mid: #1a3060;
+      --cream: #FFF8F5;
+      --white: #ffffff;
+      --gray-100: #f5f5f7;
+      --gray-200: #e8e8ed;
+      --gray-400: #aaaabc;
+      --gray-600: #6e6e80;
+      --gray-800: #2c2c3a;
+      --font-serif: 'DM Serif Display', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 12px rgba(15,31,61,0.07);
+      --shadow-md: 0 8px 32px rgba(15,31,61,0.12);
+      --shadow-lg: 0 20px 60px rgba(15,31,61,0.18);
+      --shadow-xl: 0 30px 80px rgba(15,31,61,0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--gray-800);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: var(--font-sans); }
+    select, input { font-family: var(--font-sans); }
+
+    /* ===================================================
+       UTILITIES
+    =================================================== */
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral-light);
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--gray-600);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 24px var(--coral-shadow);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px var(--coral-shadow);
+      background: #ff3545;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--coral);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--coral);
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--coral);
+      color: var(--white);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================================================
+       NAVBAR
+    =================================================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255, 248, 245, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,77,90,0.08);
+      transition: box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      box-shadow: 0 4px 28px rgba(15,31,61,0.10);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      height: 70px;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--coral);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 14px var(--coral-shadow);
+    }
+    .nav-logo-text {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo-text span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-600);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--navy);
+      background: var(--gray-100);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-btn-outline {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--coral);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--coral);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-btn-outline:hover { background: var(--coral); color: var(--white); }
+    .nav-btn-solid {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--coral);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 16px var(--coral-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-btn-solid:hover { transform: translateY(-1px); box-shadow: 0 6px 22px var(--coral-shadow); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: var(--gray-100); }
+    .nav-hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===================================================
+       HERO
+    =================================================== */
+    #hero {
+      position: relative;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+
+    /* Grid pattern overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Gradient blobs */
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .hero-blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,77,90,0.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+    }
+    .hero-blob-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,201,177,0.14) 0%, transparent 70%);
+      bottom: -150px; right: 200px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: center;
+      padding: 80px 0 100px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 28px;
+      animation: fadeInUp 0.7s ease both;
+    }
+    .hero-pulse {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hero-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      background: var(--teal);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 5.5vw, 66px);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+    .hero-headline .teal-italic {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-headline .coral-underline {
+      color: var(--coral);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-headline .coral-underline::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 2px;
+      animation: growLine 0.8s ease 0.8s both;
+      transform-origin: left;
+    }
+    @keyframes growLine {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 36px;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s ease 0.3s both;
+    }
+    .hero-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.8);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .hero-ghost-btn:hover {
+      border-color: rgba(255,255,255,0.6);
+      color: var(--white);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Floating decoration cards */
+    .hero-deco {
+      position: relative;
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+    .float-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      color: var(--white);
+      animation: floatUp 4s ease-in-out infinite;
+    }
+    .float-card:nth-child(2) { animation-delay: -2s; margin-top: 16px; }
+    .float-card:nth-child(3) { animation-delay: -1s; margin-top: 16px; }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-card-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .float-card-val {
+      font-size: 22px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--white);
+    }
+    .float-card-val .teal { color: var(--teal); }
+    .float-card-meta {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+    .float-card-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .float-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-light);
+      color: var(--coral);
+    }
+    .float-chip.teal { background: var(--teal-light); color: var(--teal); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================
+       SEARCH CARD
+    =================================================== */
+    #search-card {
+      position: relative;
+      z-index: 10;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 90px rgba(15,31,61,0.3), 0 4px 20px rgba(255,77,90,0.1);
+      padding: 28px 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      transform: translateY(50%);
+      /* will be positioned below hero */
+    }
+
+    .search-card-wrapper {
+      position: relative;
+      z-index: 10;
+      margin-top: -20px;
+    }
+
+    .search-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--gray-100);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      width: fit-content;
+      margin-bottom: 24px;
+    }
+    .search-tab {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      color: var(--gray-600);
+      transition: all 0.25s;
+    }
+    .search-tab.active {
+      background: var(--white);
+      color: var(--coral);
+      box-shadow: 0 2px 12px rgba(15,31,61,0.10);
+    }
+
+    .search-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .field-select, .field-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      background: var(--gray-100);
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6e80' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-select:focus, .field-input:focus {
+      outline: none;
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px var(--coral-light);
+      background: var(--white);
+    }
+
+    .search-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Slider */
+    .slider-container { position: relative; }
+    .budget-display {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+    .budget-display span { font-size: 13px; color: var(--gray-400); font-weight: 500; }
+    .slider-track {
+      position: relative;
+      height: 6px;
+      background: var(--gray-200);
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+    .slider-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--coral), #ff7b85);
+      border-radius: 3px;
+      pointer-events: none;
+      transition: width 0.05s;
+    }
+    input[type="range"] {
+      position: absolute;
+      top: -5px; left: 0;
+      width: 100%;
+      height: 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      background: var(--white);
+      border: 2.5px solid var(--coral);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px var(--coral-shadow);
+      transition: transform 0.15s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px;
+      background: var(--white);
+      border: 2.5px solid var(--coral);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px var(--coral-shadow);
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray-400);
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .search-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Toggle */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill {
+      width: 44px; height: 24px;
+      background: var(--gray-200);
+      border-radius: var(--radius-pill);
+      position: relative;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+    .toggle-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      transition: transform 0.25s;
+    }
+    .toggle-wrap input:checked + .toggle-pill {
+      background: var(--teal);
+    }
+    .toggle-wrap input:checked + .toggle-pill::after {
+      transform: translateX(20px);
+    }
+    .toggle-wrap input { display: none; }
+    .toggle-text { font-size: 13px; color: var(--gray-600); font-weight: 500; }
+    .toggle-text a { color: var(--coral); font-weight: 700; }
+
+    .search-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 28px var(--coral-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .search-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px var(--coral-shadow);
+    }
+
+    /* ===================================================
+       STATS BAR
+    =================================================== */
+    #stats {
+      background: var(--teal);
+      padding: 52px 0;
+      margin-top: 60px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.25);
+      height: 60px;
+      margin: auto;
+    }
+
+    /* ===================================================
+       PROPERTIES GRID
+    =================================================== */
+    #properties {
+      padding: 96px 0 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* District filter chips */
+    .district-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .district-chip {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--gray-200);
+      color: var(--gray-600);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .district-chip:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+    .district-chip.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--white);
+      box-shadow: 0 4px 14px var(--coral-shadow);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    /* Property Card */
+    .prop-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s cubic-bezier(.2,.8,.3,1), box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .prop-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+    .prop-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .prop-img-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+    }
+    .prop-type-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--white);
+    }
+    .badge-venta { background: var(--coral); }
+    .badge-alquiler { background: #7c3aed; }
+    .badge-proyecto { background: var(--navy); }
+
+    .prop-fav {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prop-fav:hover { transform: scale(1.12); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+
+    .prop-media {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .prop-media-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,31,61,0.75);
+      color: var(--white);
+      backdrop-filter: blur(6px);
+    }
+
+    .prop-body {
+      padding: 20px;
+    }
+    .prop-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .prop-price-main {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--navy);
+    }
+    .prop-price-usd {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 600;
+    }
+    .prop-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .prop-location {
+      font-size: 13px;
+      color: var(--gray-400);
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .prop-details {
+      display: flex;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-200);
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prop-detail {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .prop-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .stars { color: #f59e0b; font-size: 12px; }
+
+    /* ===================================================
+       HOW IT WORKS
+    =================================================== */
+    #how-it-works {
+      padding: 96px 0;
+      background: var(--gray-100);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 56px;
+    }
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .step-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      background: var(--coral);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px var(--coral-shadow);
+    }
+    .step-emoji {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+    .step-connector {
+      position: absolute;
+      top: 40px;
+      right: -14px;
+      width: 28px;
+      height: 2px;
+      background: var(--gray-200);
+      z-index: 1;
+    }
+    .step-connector::after {
+      content: '›';
+      position: absolute;
+      right: -6px;
+      top: -10px;
+      color: var(--gray-400);
+      font-size: 20px;
+    }
+    .step-card:last-child .step-connector { display: none; }
+
+    /* ===================================================
+       COMPARE TABLE
+    =================================================== */
+    #compare {
+      padding: 96px 0;
+    }
+
+    .compare-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-top: 48px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    .compare-table th {
+      padding: 24px 22px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 15px;
+      background: var(--white);
+      border-bottom: 2px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+    }
+    .compare-table th:first-child {
+      color: var(--gray-400);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      background: var(--gray-100);
+    }
+    .compare-table td {
+      padding: 18px 22px;
+      font-size: 14px;
+      color: var(--gray-600);
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--white);
+      vertical-align: middle;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13px;
+      background: var(--gray-100);
+    }
+    .col-featured {
+      background: #fff3f4 !important;
+    }
+    .col-featured-head {
+      background: #fff3f4 !important;
+      color: var(--coral) !important;
+      font-weight: 800 !important;
+    }
+    .compare-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--coral);
+      color: var(--white);
+      margin-left: 8px;
+    }
+    .check { color: #22c55e; font-size: 18px; }
+    .cross { color: #ef4444; font-size: 18px; }
+    .compare-stars { color: #f59e0b; }
+    .compare-prop-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .compare-prop-meta {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    /* ===================================================
+       CTA BANNER
+    =================================================== */
+    #cta-banner {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3060 50%, #0a3040 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,201,177,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,77,90,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cta-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 54px);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .cta-headline span { color: var(--teal); font-style: italic; }
+    .cta-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cta-btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 30px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.25); }
+    .cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cta-btn-ghost:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    #footer {
+      background: var(--navy);
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--white);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo-icon {
+      width: 34px; height: 34px;
+      background: var(--coral);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 4px 14px var(--coral-shadow);
+    }
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .footer-email-form {
+      display: flex;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-email-input {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--white);
+      outline: none;
+    }
+    .footer-email-input::placeholder { color: rgba(255,255,255,0.35); }
+    .footer-email-btn {
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .footer-email-btn:hover { background: #00b39e; }
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-social {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .footer-social:hover { background: rgba(255,255,255,0.14); }
+
+    /* ===================================================
+       RESPONSIVE
+    =================================================== */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-deco { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+      .stat-divider { display: none; }
+      .properties-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-connector { display: none; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-btn-outline { display: none; }
+      .nav-hamburger { display: flex; }
+      .search-fields { grid-template-columns: 1fr; }
+      .search-row2 { grid-template-columns: 1fr; }
+      .search-footer { flex-direction: column; align-items: stretch; }
+      .search-cta { justify-content: center; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .stat-divider { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      #search-card { margin: 0 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVBAR
+  ============================================= -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">🏠</div>
+          <span class="nav-logo-text">Inmo<span>Peru</span></span>
+        </a>
+
+        <nav class="nav-links" role="navigation" aria-label="Navegación principal">
+          <a href="#properties">Comprar</a>
+          <a href="#properties">Alquilar</a>
+          <a href="#properties">Proyectos</a>
+          <a href="#compare">Reseñas</a>
+          <a href="#how-it-works">Blog</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="nav-btn-outline" id="btn-publicar">Publicar propiedad</button>
+          <button class="nav-btn-solid" id="btn-crear-cuenta">Crear cuenta</button>
+          <button class="nav-hamburger" id="hamburger" aria-label="Menú móvil">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- =============================================
+       HERO
+  ============================================= -->
+  <section id="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Text -->
+        <div>
+          <div class="hero-badge">
+            <span class="hero-pulse"></span>
+            2,800+ propiedades verificadas en Lima
+          </div>
+
+          <h1 class="hero-headline">
+            Encuentra tu<br>
+            <span class="teal-italic">hogar ideal</span><br>
+            en <span class="coral-underline">Lima</span>
+          </h1>
+
+          <p class="hero-sub">
+            Compara casas y departamentos con reseñas reales, datos actualizados y sin intermediarios. La plataforma inmobiliaria más completa de Lima Metropolitana.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#properties" class="btn-primary">
+              🔍 Explorar propiedades
+            </a>
+            <a href="#how-it-works" class="hero-ghost-btn">
+              ▶ Cómo funciona
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Floating decoration cards -->
+        <div class="hero-deco">
+          <div class="float-card">
+            <div class="float-card-label">📍 Miraflores</div>
+            <div class="float-card-val">S/ 480,000 <span class="teal">↑5.2%</span></div>
+            <div class="float-card-meta">Departamento · 3 hab · 95 m²</div>
+            <div class="float-card-row">
+              <span class="float-chip">Venta</span>
+              <span style="font-size:12px;color:rgba(255,255,255,0.5)">⭐ 4.8 · 24 reseñas</span>
+            </div>
+          </div>
+
+          <div class="float-card">
+            <div class="float-card-label">📍 San Isidro</div>
+            <div class="float-card-val">S/ 6,500<span style="font-size:14px">/mes</span></div>
+            <div class="float-card-meta">Departamento · 2 hab · 72 m²</div>
+            <div class="float-card-row">
+              <span class="float-chip teal">Alquiler</span>
+              <span style="font-size:12px;color:rgba(255,255,255,0.5)">⭐ 4.6 · 18 reseñas</span>
+            </div>
+          </div>
+
+          <div class="float-card">
+            <div class="float-card-label">🏗️ Proyecto Nuevo</div>
+            <div class="float-card-val">S/ 320,000</div>
+            <div class="float-card-meta">Pueblo Libre · Entrega 2026</div>
+            <div class="float-card-row">
+              <span class="float-chip" style="background:rgba(15,31,61,0.5);color:#fff">Proyecto</span>
+              <span style="font-size:12px;color:rgba(255,255,255,0.5)">✅ Aplica MiVivienda</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Search Card -->
+    <div class="container">
+      <div id="search-card" role="search" aria-label="Buscador de propiedades">
+
+        <!-- Tabs -->
+        <div class="search-tabs" role="tablist" aria-label="Tipo de búsqueda">
+          <button class="search-tab active" role="tab" data-tab="comprar" aria-selected="true">🏠 Comprar</button>
+          <button class="search-tab" role="tab" data-tab="alquilar" aria-selected="false">🔑 Alquilar</button>
+          <button class="search-tab" role="tab" data-tab="proyectos" aria-selected="false">🏗️ Proyectos</button>
+        </div>
+
+        <!-- 3 Main Selects -->
+        <div class="search-fields">
+          <div class="field-group">
+            <label class="field-label" for="sel-tipo">Tipo de inmueble</label>
+            <select class="field-select" id="sel-tipo" aria-label="Tipo de inmueble">
+              <option value="">Todos los tipos</option>
+              <option>Departamento</option>
+              <option>Casa</option>
+              <option>Penthouse</option>
+              <option>Duplex</option>
+              <option>Oficina</option>
+              <option>Local Comercial</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-distrito">Distrito</label>
+            <select class="field-select" id="sel-distrito" aria-label="Distrito de Lima">
+              <option value="">Todos los distritos</option>
+              <optgroup label="Lima Centro">
+                <option>Barranco</option>
+                <option>Breña</option>
+                <option>La Victoria</option>
+                <option>Lima Cercado</option>
+                <option>Lince</option>
+                <option>Magdalena del Mar</option>
+                <option>Miraflores</option>
+                <option>Pueblo Libre</option>
+                <option>Rímac</option>
+                <option>San Borja</option>
+                <option>San Isidro</option>
+                <option>San Miguel</option>
+                <option>Santiago de Surco</option>
+                <option>Surquillo</option>
+              </optgroup>
+              <optgroup label="Lima Norte">
+                <option>Carabayllo</option>
+                <option>Comas</option>
+                <option>Independencia</option>
+                <option>Los Olivos</option>
+                <option>Puente Piedra</option>
+                <option>San Martín de Porres</option>
+                <option>Santa Rosa</option>
+              </optgroup>
+              <optgroup label="Lima Este">
+                <option>Ate</option>
+                <option>Chaclacayo</option>
+                <option>Cieneguilla</option>
+                <option>El Agustino</option>
+                <option>La Molina</option>
+                <option>Lurigancho-Chosica</option>
+                <option>San Juan de Lurigancho</option>
+                <option>Santa Anita</option>
+              </optgroup>
+              <optgroup label="Lima Sur">
+                <option>Chorrillos</option>
+                <option>Lurín</option>
+                <option>Pachacámac</option>
+                <option>San Juan de Miraflores</option>
+                <option>Villa El Salvador</option>
+                <option>Villa María del Triunfo</option>
+              </optgroup>
+              <optgroup label="Callao">
+                <option>Bellavista</option>
+                <option>Callao</option>
+                <option>Carmen de la Legua</option>
+                <option>La Perla</option>
+                <option>La Punta</option>
+                <option>Mi Perú</option>
+                <option>Ventanilla</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-comprador">Tipo de comprador</label>
+            <select class="field-select" id="sel-comprador" aria-label="Tipo de comprador">
+              <option value="">Todos</option>
+              <option>Primera vivienda</option>
+              <option>Inversión</option>
+              <option>Familia</option>
+              <option>Mivivienda / Techo Propio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Budget + Financing -->
+        <div class="search-row2">
+          <div class="field-group">
+            <label class="field-label">Presupuesto máximo</label>
+            <div class="budget-display" id="budget-display">
+              S/ 500,000 <span id="budget-usd">≈ USD 135,135</span>
+            </div>
+            <div class="slider-track">
+              <div class="slider-fill" id="slider-fill"></div>
+              <input type="range" id="budget-slider"
+                min="80000" max="2000000" value="500000" step="10000"
+                aria-label="Presupuesto máximo en Soles">
+            </div>
+            <div class="slider-labels">
+              <span>S/ 80,000</span>
+              <span>S/ 2,000,000</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-financing">Financiamiento</label>
+            <select class="field-select" id="sel-financing" aria-label="Tipo de financiamiento">
+              <option value="">Todos</option>
+              <option>Crédito hipotecario</option>
+              <option>Mivivienda</option>
+              <option>Contado</option>
+              <option>Leasing habitacional</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Footer: Toggle + CTA -->
+        <div class="search-footer">
+          <label class="toggle-wrap" for="terms-toggle">
+            <input type="checkbox" id="terms-toggle" aria-label="Aceptar términos y condiciones">
+            <div class="toggle-pill"></div>
+            <span class="toggle-text">
+              Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>
+            </span>
+          </label>
+          <button class="search-cta" id="btn-search" aria-label="Comparar propiedades">
+            🔍 Comparar propiedades
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Spacer for search card overlap -->
+    <div style="height: 90px;"></div>
+  </section>
+
+
+  <!-- =============================================
+       STATS BAR
+  ============================================= -->
+  <section id="stats" aria-label="Estadísticas de la plataforma">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">2,840+</div>
+          <div class="stat-label">Propiedades verificadas</div>
+        </div>
+        <div class="stat-divider" role="presentation"></div>
+        <div class="stat-item">
+          <div class="stat-num">42</div>
+          <div class="stat-label">Distritos cubiertos</div>
+        </div>
+        <div class="stat-divider" role="presentation"></div>
+        <div class="stat-item">
+          <div class="stat-num">5,100+</div>
+          <div class="stat-label">Reseñas verificadas</div>
+        </div>
+        <div class="stat-divider" role="presentation"></div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Datos actualizados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       PROPERTIES
+  ============================================= -->
+  <section id="properties" aria-labelledby="props-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <div>
+          <div class="section-tag">✨ Destacadas</div>
+          <h2 class="section-title" id="props-heading">Propiedades<br>más populares</h2>
+        </div>
+        <a href="#" class="btn-outline">Ver todas →</a>
+      </div>
+
+      <!-- District Chips -->
+      <div class="district-chips" role="group" aria-label="Filtrar por distrito">
+        <button class="district-chip active" data-district="todos">Todos</button>
+        <button class="district-chip" data-district="miraflores">Miraflores</button>
+        <button class="district-chip" data-district="san-isidro">San Isidro</button>
+        <button class="district-chip" data-district="surco">Santiago de Surco</button>
+        <button class="district-chip" data-district="barranco">Barranco</button>
+        <button class="district-chip" data-district="san-borja">San Borja</button>
+        <button class="district-chip" data-district="la-molina">La Molina</button>
+        <button class="district-chip" data-district="pueblo-libre">Pueblo Libre</button>
+        <button class="district-chip" data-district="san-miguel">San Miguel</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="properties-grid">
+
+        <!-- Card 1 -->
+        <article class="prop-card reveal" aria-label="Propiedad: Departamento en Miraflores">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #1a3060 0%, #ff4d5a33 50%, #0f1f3d 100%);">🏢</div>
+            <span class="prop-type-badge badge-venta">Venta</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 12</span>
+              <span class="prop-media-badge">🎥 1</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 480,000</span>
+              <span class="prop-price-usd">≈ USD 129,730</span>
+            </div>
+            <h3 class="prop-title">Departamento moderno con vista al mar</h3>
+            <p class="prop-location">📍 Miraflores, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 3 hab</span>
+              <span class="prop-detail">🚿 2 baños</span>
+              <span class="prop-detail">📐 95 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★★</span> 4.9</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="prop-card reveal" style="transition-delay:0.1s" aria-label="Propiedad: Casa en La Molina">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #062a20 0%, #00c9b133 50%, #0f2030 100%);">🏡</div>
+            <span class="prop-type-badge badge-venta">Venta</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 18</span>
+              <span class="prop-media-badge">🎥 2</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 1,200,000</span>
+              <span class="prop-price-usd">≈ USD 324,324</span>
+            </div>
+            <h3 class="prop-title">Casa amplia con jardín en La Molina</h3>
+            <p class="prop-location">📍 La Molina, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 5 hab</span>
+              <span class="prop-detail">🚿 4 baños</span>
+              <span class="prop-detail">📐 280 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★★</span> 4.8</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="prop-card reveal" style="transition-delay:0.2s" aria-label="Propiedad: Departamento en alquiler San Isidro">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #1a0b30 0%, #7c3aed33 50%, #1a0b30 100%);">🏙️</div>
+            <span class="prop-type-badge badge-alquiler">Alquiler</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 8</span>
+              <span class="prop-media-badge">🎥 1</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 6,500 /mes</span>
+              <span class="prop-price-usd">≈ USD 1,757/mes</span>
+            </div>
+            <h3 class="prop-title">Depto ejecutivo amoblado en San Isidro</h3>
+            <p class="prop-location">📍 San Isidro, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 2 hab</span>
+              <span class="prop-detail">🚿 2 baños</span>
+              <span class="prop-detail">📐 72 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★☆</span> 4.6</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="prop-card reveal" style="transition-delay:0.05s" aria-label="Propiedad: Proyecto Surco">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #0f1f3d 0%, #ff4d5a22 50%, #1a3060 100%);">🏗️</div>
+            <span class="prop-type-badge badge-proyecto">Proyecto</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 24</span>
+              <span class="prop-media-badge">🎥 3</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 320,000</span>
+              <span class="prop-price-usd">≈ USD 86,486</span>
+            </div>
+            <h3 class="prop-title">Proyecto Residencial Surco Garden</h3>
+            <p class="prop-location">📍 Santiago de Surco, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 3 hab</span>
+              <span class="prop-detail">🚿 2 baños</span>
+              <span class="prop-detail">📐 85 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★★</span> 4.7</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="prop-card reveal" style="transition-delay:0.15s" aria-label="Propiedad: Penthouse Barranco">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #1a2010 0%, #22c55e33 50%, #0f1f3d 100%);">🌆</div>
+            <span class="prop-type-badge badge-venta">Venta</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 15</span>
+              <span class="prop-media-badge">🎥 2</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 750,000</span>
+              <span class="prop-price-usd">≈ USD 202,703</span>
+            </div>
+            <h3 class="prop-title">Penthouse de lujo con terraza en Barranco</h3>
+            <p class="prop-location">📍 Barranco, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 4 hab</span>
+              <span class="prop-detail">🚿 3 baños</span>
+              <span class="prop-detail">📐 180 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★★</span> 5.0</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="prop-card reveal" style="transition-delay:0.25s" aria-label="Propiedad: Casa Pueblo Libre">
+          <div class="prop-img">
+            <div class="prop-img-bg" style="background: linear-gradient(135deg, #20100a 0%, #f59e0b33 50%, #0f1f3d 100%);">🏠</div>
+            <span class="prop-type-badge badge-alquiler">Alquiler</span>
+            <button class="prop-fav" data-fav="false" aria-label="Agregar a favoritos">🤍</button>
+            <div class="prop-media">
+              <span class="prop-media-badge">📷 10</span>
+            </div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">
+              <span class="prop-price-main">S/ 2,800 /mes</span>
+              <span class="prop-price-usd">≈ USD 757/mes</span>
+            </div>
+            <h3 class="prop-title">Casa familiar con cochera en Pueblo Libre</h3>
+            <p class="prop-location">📍 Pueblo Libre, Lima</p>
+            <div class="prop-details">
+              <span class="prop-detail">🛏 4 hab</span>
+              <span class="prop-detail">🚿 2 baños</span>
+              <span class="prop-detail">📐 150 m²</span>
+              <span class="prop-rating"><span class="stars">★★★★☆</span> 4.4</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       HOW IT WORKS
+  ============================================= -->
+  <section id="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+      <div style="text-align:center; max-width:600px; margin:0 auto;">
+        <div class="section-tag">📋 Proceso simple</div>
+        <h2 class="section-title" id="how-heading">¿Cómo funciona InmoPeru?</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Desde la búsqueda hasta la compra, te acompañamos en cada paso con información verificada y transparente.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-connector" aria-hidden="true"></div>
+          <div class="step-num">1</div>
+          <div class="step-emoji">🔍</div>
+          <h3 class="step-title">Define tu búsqueda</h3>
+          <p class="step-desc">Usa nuestros filtros avanzados: distrito, tipo, precio, financiamiento y más. Personaliza tu búsqueda en segundos.</p>
+        </div>
+        <div class="step-card reveal" style="transition-delay:0.1s">
+          <div class="step-connector" aria-hidden="true"></div>
+          <div class="step-num">2</div>
+          <div class="step-emoji">⚖️</div>
+          <h3 class="step-title">Compara opciones</h3>
+          <p class="step-desc">Compara hasta 3 propiedades lado a lado con datos reales: precio/m², áreas comunes, tour virtual y financiamiento.</p>
+        </div>
+        <div class="step-card reveal" style="transition-delay:0.2s">
+          <div class="step-connector" aria-hidden="true"></div>
+          <div class="step-num">3</div>
+          <div class="step-emoji">⭐</div>
+          <h3 class="step-title">Lee reseñas verificadas</h3>
+          <p class="step-desc">Accede a miles de reseñas de compradores e inquilinos reales. Solo publicamos opiniones verificadas con documento de identidad.</p>
+        </div>
+        <div class="step-card reveal" style="transition-delay:0.3s">
+          <div class="step-num">4</div>
+          <div class="step-emoji">🤝</div>
+          <h3 class="step-title">Conecta sin intermediarios</h3>
+          <p class="step-desc">Contáctate directamente con el propietario o proyecto. Sin comisiones ocultas, sin agentes que inflen precios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       COMPARE TABLE
+  ============================================= -->
+  <section id="compare" aria-labelledby="compare-heading">
+    <div class="container">
+      <div class="section-tag">⚖️ Comparador</div>
+      <h2 class="section-title" id="compare-heading">Compara propiedades<br>lado a lado</h2>
+      <p class="section-subtitle">Analiza las características clave de hasta 3 propiedades de forma simultánea para tomar la mejor decisión.</p>
+
+      <div class="compare-wrap" role="region" aria-label="Tabla comparadora de propiedades">
+        <table class="compare-table">
+          <caption style="display:none">Comparación de 3 propiedades en Lima</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="min-width:160px;">Característica</th>
+              <th scope="col" class="col-featured-head">
+                Depto Miraflores
+                <span class="compare-badge">⭐ Destacado</span>
+                <div class="compare-prop-meta" style="margin-top:4px">3 hab · 95 m² · Venta</div>
+              </th>
+              <th scope="col">Casa La Molina</th>
+              <th scope="col">Proyecto Surco</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Área total</td>
+              <td class="col-featured" style="font-weight:700;color:var(--navy)">95 m²</td>
+              <td>280 m²</td>
+              <td>85 m²</td>
+            </tr>
+            <tr>
+              <td>Habitaciones</td>
+              <td class="col-featured" style="font-weight:700;color:var(--navy)">3</td>
+              <td>5</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Baños</td>
+              <td class="col-featured" style="font-weight:700;color:var(--navy)">2</td>
+              <td>4</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Estacionamiento</td>
+              <td class="col-featured"><span class="check">✔</span> 1 cochera</td>
+              <td><span class="check">✔</span> 2 cocheras</td>
+              <td><span class="cross">✘</span> No incluye</td>
+            </tr>
+            <tr>
+              <td>Áreas comunes</td>
+              <td class="col-featured"><span class="check">✔</span> Gimnasio, Piscina</td>
+              <td><span class="cross">✘</span> Sin áreas</td>
+              <td><span class="check">✔</span> Jardines, BBQ</td>
+            </tr>
+            <tr>
+              <td>Aplica Mivivienda</td>
+              <td class="col-featured"><span class="cross">✘</span> No</td>
+              <td><span class="cross">✘</span> No</td>
+              <td><span class="check">✔</span> Sí</td>
+            </tr>
+            <tr>
+              <td>Tour virtual</td>
+              <td class="col-featured"><span class="check">✔</span> Disponible</td>
+              <td><span class="cross">✘</span> No disponible</td>
+              <td><span class="check">✔</span> Disponible</td>
+            </tr>
+            <tr>
+              <td>Precio</td>
+              <td class="col-featured" style="font-weight:700;color:var(--coral)">S/ 480,000</td>
+              <td style="font-weight:700;color:var(--navy)">S/ 1,200,000</td>
+              <td style="font-weight:700;color:var(--navy)">S/ 320,000</td>
+            </tr>
+            <tr>
+              <td>Calificación</td>
+              <td class="col-featured">
+                <span class="compare-stars">★★★★★</span>
+                <strong style="color:var(--navy);margin-left:4px">4.9</strong>
+                <span style="font-size:12px;color:var(--gray-400)"> (128 reseñas)</span>
+              </td>
+              <td>
+                <span class="compare-stars">★★★★★</span>
+                <strong style="color:var(--navy);margin-left:4px">4.8</strong>
+                <span style="font-size:12px;color:var(--gray-400)"> (76 reseñas)</span>
+              </td>
+              <td>
+                <span class="compare-stars">★★★★★</span>
+                <strong style="color:var(--navy);margin-left:4px">4.7</strong>
+                <span style="font-size:12px;color:var(--gray-400)"> (43 reseñas)</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       CTA BANNER
+  ============================================= -->
+  <section id="cta-banner" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--teal);margin:0 auto 20px;">🚀 Empieza hoy</div>
+        <h2 class="cta-headline" id="cta-heading">
+          Tu próximo hogar<br>
+          está en <span>Lima</span>
+        </h2>
+        <p class="cta-sub">
+          Únete a más de 48,000 peruanos que ya encontraron su hogar ideal con InmoPeru. Gratis, sin comisiones y con datos verificados.
+        </p>
+        <div class="cta-actions">
+          <a href="#" class="cta-btn-white" id="btn-start-free">🏠 Empieza gratis ahora</a>
+          <a href="#how-it-works" class="cta-btn-ghost" id="btn-see-how">▶ Ver cómo funciona</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer id="footer" aria-label="Pie de página InmoPeru">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand col -->
+        <div>
+          <div class="footer-brand-name">
+            <div class="footer-logo-icon">🏠</div>
+            InmoPeru
+          </div>
+          <p class="footer-tagline">
+            La plataforma más completa para comparar y reseñar propiedades en Lima Metropolitana. Datos verificados, sin intermediarios.
+          </p>
+          <form class="footer-email-form" id="footer-subscribe-form" aria-label="Suscribirse al newsletter">
+            <input class="footer-email-input" type="email" id="footer-email" placeholder="Tu correo electrónico" autocomplete="email" />
+            <button class="footer-email-btn" type="submit">Suscribirse</button>
+          </form>
+        </div>
+
+        <!-- Explorar -->
+        <div>
+          <h3 class="footer-col-title">Explorar</h3>
+          <ul class="footer-links">
+            <li><a href="#">Comprar departamento</a></li>
+            <li><a href="#">Alquilar casa</a></li>
+            <li><a href="#">Proyectos nuevos</a></li>
+            <li><a href="#">Penthouse Lima</a></li>
+            <li><a href="#">Reseñas de propiedades</a></li>
+            <li><a href="#">Simulador hipotecario</a></li>
+          </ul>
+        </div>
+
+        <!-- Distritos top -->
+        <div>
+          <h3 class="footer-col-title">Distritos top</h3>
+          <ul class="footer-links">
+            <li><a href="#">Miraflores</a></li>
+            <li><a href="#">San Isidro</a></li>
+            <li><a href="#">Santiago de Surco</a></li>
+            <li><a href="#">La Molina</a></li>
+            <li><a href="#">San Borja</a></li>
+            <li><a href="#">Barranco</a></li>
+            <li><a href="#">Pueblo Libre</a></li>
+          </ul>
+        </div>
+
+        <!-- Empresa -->
+        <div>
+          <h3 class="footer-col-title">Empresa</h3>
+          <ul class="footer-links">
+            <li><a href="#">Acerca de InmoPeru</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+            <li><a href="#">Prensa</a></li>
+            <li><a href="#">Publicar propiedad</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Términos de uso</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 InmoPeru S.A.C. · RUC 20612345678 · Lima, Perú. Todos los derechos reservados.</p>
+        <div class="footer-socials" aria-label="Redes sociales">
+          <button class="footer-social" aria-label="Facebook">f</button>
+          <button class="footer-social" aria-label="Instagram">📷</button>
+          <button class="footer-social" aria-label="TikTok">🎵</button>
+          <button class="footer-social" aria-label="LinkedIn">in</button>
+          <button class="footer-social" aria-label="YouTube">▶</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    // ---- Navbar scroll shadow ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ---- Search Tabs ----
+    const tabs = document.querySelectorAll('.search-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // ---- Budget Slider ----
+    const slider = document.getElementById('budget-slider');
+    const budgetDisplay = document.getElementById('budget-display');
+    const budgetUsd = document.getElementById('budget-usd');
+    const sliderFill = document.getElementById('slider-fill');
+    const TRM = 3.70; // Approximate PEN/USD rate
+
+    function formatSoles(val) {
+      return 'S/ ' + new Intl.NumberFormat('es-PE').format(val);
+    }
+    function formatUSD(val) {
+      return '≈ USD ' + new Intl.NumberFormat('en-US').format(Math.round(val / TRM));
+    }
+    function updateSlider() {
+      const val = parseInt(slider.value);
+      const min = parseInt(slider.min);
+      const max = parseInt(slider.max);
+      const pct = ((val - min) / (max - min)) * 100;
+      sliderFill.style.width = pct + '%';
+      budgetDisplay.childNodes[0].textContent = formatSoles(val) + ' ';
+      budgetUsd.textContent = formatUSD(val);
+    }
+    slider.addEventListener('input', updateSlider);
+    updateSlider();
+
+    // ---- District Chips ----
+    const chips = document.querySelectorAll('.district-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+
+    // ---- Favorite toggle ----
+    document.querySelectorAll('.prop-fav').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isFav = btn.getAttribute('data-fav') === 'true';
+        btn.setAttribute('data-fav', !isFav);
+        btn.textContent = isFav ? '🤍' : '❤️';
+        btn.setAttribute('aria-label', isFav ? 'Agregar a favoritos' : 'Quitar de favoritos');
+        // Bounce animation
+        btn.style.transform = 'scale(1.35)';
+        setTimeout(() => btn.style.transform = '', 200);
+      });
+    });
+
+    // ---- Scroll Reveal (IntersectionObserver) ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ---- Footer newsletter ----
+    const subscribeForm = document.getElementById('footer-subscribe-form');
+    subscribeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('footer-email').value.trim();
+      if (email && email.includes('@')) {
+        const btn = subscribeForm.querySelector('button');
+        btn.textContent = '✓ ¡Listo!';
+        btn.style.background = '#22c55e';
+        setTimeout(() => {
+          btn.textContent = 'Suscribirse';
+          btn.style.background = '';
+          subscribeForm.reset();
+        }, 3000);
+      }
+    });
+
+    // ---- Search CTA ----
+    document.getElementById('btn-search').addEventListener('click', () => {
+      const distrito = document.getElementById('sel-distrito').value;
+      const tipo = document.getElementById('sel-tipo').value;
+      const budget = parseInt(slider.value);
+      if (!document.getElementById('terms-toggle').checked) {
+        alert('Por favor, acepta los términos y condiciones para continuar.');
+        return;
+      }
+      // Smooth scroll to properties
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ---- Smooth hover for prop cards ----
+    document.querySelectorAll('.prop-card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.style.transform = 'translateY(-8px)';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
